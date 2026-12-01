@@ -83,7 +83,9 @@ class Workspace:
             shutil.rmtree(self.root, onexc=_make_writable)
         shutil.copytree(template, self.root, ignore=_IGNORE)
         shutil.copytree(OVERLAY, self.root, dirs_exist_ok=True)
-        (self.root / ".gitignore").write_text("target/\nlogs/\ndbt_packages/\n", encoding="utf-8")
+        # Exact bytes, the same on every OS: they are part of the baseline commit, and so of every
+        # commit hash in the ground truth. (CRLF because the incidents were captured with it.)
+        (self.root / ".gitignore").write_bytes(b"target/\r\nlogs/\r\ndbt_packages/\r\n")
         self.git("init", "-q", "-b", "main")
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "Nightly release: kiwi_retail")

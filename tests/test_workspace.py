@@ -58,3 +58,11 @@ def test_edits_keep_line_endings_and_need_a_unique_match(tmp_path: Path) -> None
     assert (ws.root / "models" / "crlf.sql").read_bytes() == b"select\r\n    idd\r\nfrom y\r\n"
     with pytest.raises(ValueError, match="exactly one"):
         ws.edit("models/a.sql", "    ", "  ")
+
+
+def test_baseline_commit_does_not_depend_on_the_os(tmp_path: Path) -> None:
+    """Every ground-truth commit hash builds on the baseline commit, so its tree must be the same
+    bytes on Windows and Linux (it once differed by the .gitignore's line endings)."""
+    ws = Workspace(tmp_path / "ws", "db")
+    ws.create(_template(tmp_path))
+    assert (ws.root / ".gitignore").read_bytes() == b"target/\r\nlogs/\r\ndbt_packages/\r\n"
