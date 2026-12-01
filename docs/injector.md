@@ -76,7 +76,7 @@ Noise never touches the fault's own table or file. dbt's debug log comes on top 
 
 ## 4. The incident sets (`incidents.py`)
 
-There are 150 training bundles and 150 eval incidents: dev 60 and test 90. That's 25 / 10 / 15 per class.
+There are 150 training bundles and 150 eval incidents: dev 60 and test 90. That's 25 / 10 / 15 per class. Train and dev are captured; test is fixed by the seed and captured just before the Phase 15 test run (P2-D8).
 
 **Split by fault target.** Targets are grouped into families: a source and its staging models form one family, and every other model is its own. Each family belongs to exactly one split.
 - The three sources with a freshness check are the only possible `stale_source` targets, and they go one to each split.
@@ -114,7 +114,8 @@ composition:              full Sentinel = System 1 where it resolves, else Syste
 
 ```bash
 make reset-warehouse      # build the lab (~30 s)
-make incidents            # capture all 300 live (~2 h, $0, resumable)
+make incidents            # capture train + dev live (~70 min, $0, resumable)
+make incidents-test       # Phase 15 only: capture the 90 test incidents
 make incidents-check      # the committed sets reproduce from the seed
 make dev-dummy            # dummy config over the dev bundles, scored
 make lab-verify           # is the lab clean?

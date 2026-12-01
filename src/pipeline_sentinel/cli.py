@@ -60,7 +60,7 @@ def _run_dir(env: Env, *parts: str) -> Path:
 
 def _append(path: Path, obj: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as f:
+    with path.open("a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(obj, default=str) + "\n")
 
 
@@ -115,8 +115,10 @@ def live(split: str, configs: list[str], limit: int | None, replay: bool) -> int
                 "seed": env.seed,
             },
             indent=1,
-        ),
+        )
+        + "\n",
         "utf-8",
+        newline="\n",
     )
     problems = lab.verify_clean()
     if problems:
@@ -246,10 +248,14 @@ def offline(split: str, config: str) -> int:
         rows.append(score_one(d, truth))
     summary = summarise(rows)
     (run_dir / "config.json").write_text(
-        json.dumps({"split": split, "config": config, "git_commit": _git_commit()}, indent=1),
+        json.dumps({"split": split, "config": config, "git_commit": _git_commit()}, indent=1)
+        + "\n",
         "utf-8",
+        newline="\n",
     )
-    (run_dir / "summary.json").write_text(json.dumps(summary, indent=1), "utf-8")
+    (run_dir / "summary.json").write_text(
+        json.dumps(summary, indent=1) + "\n", "utf-8", newline="\n"
+    )
     print(json.dumps({k: v for k, v in summary.items() if k != "by_class"}, indent=1))
     print(f"results: {run_dir}")
     return 0
@@ -292,6 +298,11 @@ def incidents_cmd(action: str) -> int:
             fam = catalog.family(i.fault.target)
             if families.get(fam) != split or seen.setdefault(fam, split) != split:
                 errors.append(f"{i.id}: target family {fam} is not only in {split}")
+        if split == "test" and not accepted:
+            # Captured just before the test run (task 15.0, P2-D8); the stream above is still
+            # regenerated, so the specs are fixed by the seed already.
+            print("test: not captured yet (task 15.0); its candidate stream is fixed by the seed")
+            continue
         bad = {k: v for k, v in counts.items() if v != PER_CLASS[split]}
         if len(accepted) != PER_CLASS[split] * 6 or bad:
             errors.append(f"{split}: {len(accepted)} incidents, per class {dict(counts)}")

@@ -541,7 +541,9 @@ def load_split(directory: Path, split: str) -> list[Incident]:
 def write_jsonl(path: Path, items: list[Incident]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        "".join(i.model_dump_json(exclude_none=False) + "\n" for i in items), encoding="utf-8"
+        "".join(i.model_dump_json(exclude_none=False) + "\n" for i in items),
+        encoding="utf-8",
+        newline="\n",  # committed files: the same bytes (and hashes) on every OS
     )
 
 
@@ -561,5 +563,7 @@ def write_manifest(directory: Path, seed: int, pin: str) -> dict[str, Any]:
             for p in files
         },
     }
-    (directory / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", "utf-8")
+    (directory / "MANIFEST.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", "utf-8", newline="\n"
+    )
     return manifest

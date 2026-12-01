@@ -1,0 +1,16 @@
+{"id": "dev-001", "candidate": "dev-cand-0001", "class": "stale_source", "failed": true, "dirty": [], "seconds": 19.6}
+{"id": "dev-002", "candidate": "dev-cand-0002", "class": "duplicate_keys", "failed": true, "dirty": [], "seconds": 16.8}
+{"id": "dev-003", "candidate": "dev-cand-0003", "class": "bad_code_change", "failed": true, "dirty": [], "seconds": 19.8}
+{"id": "dev-004", "candidate": "dev-cand-0004", "class": "infra_transient", "failed": true, "dirty": [], "seconds": 17.8}
+{"id": "dev-005", "candidate": "dev-cand-0005", "class": "schema_drift", "failed": true, "dirty": [], "seconds": 21.8}
+{"id": "dev-006", "candidate": "dev-cand-0006", "class": "upstream_failure_cascade", "failed": true, "dirty": [], "seconds": 18.6}
+{"id": "dev-007", "candidate": "dev-cand-0007", "class": "schema_drift", "failed": true, "dirty": [], "seconds": 17.5}
+{"id": "dev-008", "candidate": "dev-cand-0008", "class": "infra_transient", "failed": true, "dirty": [], "seconds": 18.8}
+{"id": "dev-009", "candidate": "dev-cand-0009", "class": "upstream_failure_cascade", "failed": true, "dirty": [], "seconds": 15.3}
+{"id": "dev-010", "candidate": "dev-cand-0010", "class": "duplicate_keys", "failed": true, "dirty": [], "seconds": 16.3}
+{"id": "dev-011", "candidate": "dev-cand-0011", "class": "bad_code_change", "failed": true, "dirty": [], "seconds": 18.6}
+{"id": "dev-012", "candidate": "dev-cand-0012", "class": "stale_source", "failed": true, "dirty": [], "seconds": 19.2}
+{"id": "dev-013", "candidate": "dev-cand-0013", "class": "duplicate_keys", "failed": true, "dirty": [], "seconds": 16.1}
+{"id": "dev-014", "candidate": "dev-cand-0014", "class": "bad_code_change", "failed": true, "dirty": [], "seconds": 17.0}
+{"id": "dev-015", "candidate": "dev-cand-0015", "class": "stale_source", "failed": true, "dirty": [], "seconds": 19.7}
+{"id": "dev-016", "candidate": "dev-cand-0016", "class": "schema_drift", "failed": true, "dirty": [], "seconds": 17.9}

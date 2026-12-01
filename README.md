@@ -9,7 +9,7 @@ It's one of a pair of linked portfolio projects that share [`warehouse-graph`](h
 ## What exists so far
 - **A fault lab:** a separate Postgres database built from the demo warehouse's seed, dbt project and policies. After every incident, it's checked against a fingerprint of its clean state: every row, view, grant and policy.
 - **A fault injector** for six classes: schema drift, stale source, duplicate keys, bad code change, upstream failure cascade, and infra transient. Every incident records its ground truth: root node and column, blast radius from the graph, and the correct action.
-- **300 incidents from one seed:** 150 for training, 60 for dev, 90 for test. They're split by fault target, so nothing learnt about a node in training reappears in eval. Each comes with realistic noise: flaky checks, unrelated freshness warnings, harmless commits, and log chatter.
+- **300 incidents from one seed:** 150 for training, 60 for dev, 90 for test. Train and dev are captured; test is captured just before the final test run. They're split by fault target, so nothing learnt about a node in training reappears in eval. Each comes with realistic noise: flaky checks, unrelated freshness warnings, harmless commits, and log chatter.
 - **A two-pass harness:**
   - A live pass injects a fault, runs the nightly job (freshness, full build, policies), captures the bundle, runs the live configs, then reverts and verifies.
   - An offline pass reads the bundles.
@@ -26,7 +26,7 @@ To work with the lab, first build the graph next door with `cd ../warehouse-grap
 ```bash
 make reset-warehouse            # build the fault lab (~30 s)
 make incidents-check            # the committed incident sets reproduce from the seed
-make incidents                  # capture all 300 incidents live (~2 h, no LLM calls)
+make incidents                  # capture train + dev live (~70 min, no LLM calls)
 make dev-dummy                  # the dummy config over the dev bundles, scored
 ```
 

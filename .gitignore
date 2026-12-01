@@ -28,3 +28,4 @@ Thumbs.db
 # Fault lab (Phase 10): local state, large
 .lab/
 bundles/
+results/*/bundles/

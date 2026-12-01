@@ -42,5 +42,7 @@ The PRD's taxonomy (§4.4) fixes most roots, and these choices make the rest exa
 - **Choice:** the ground truth's blast radius is every model, exposure and metric downstream of the impact node (`get_blast_radius` on a node, not a column). That's what doesn't refresh when the node fails, and it's what "pause downstream" acts on.
 - **Rejected:** a column-level blast radius for `schema_drift`. A dropped column breaks the whole staging view, so everything downstream is affected, not just the columns derived from it.
 
-## P2-D8. Generating the test split's incidents now is not running the test split
-- The 90 test incidents are captured in Phase 10, because the gate needs all 300 incidents reproducible. Capturing them means injecting faults and saving bundles. No system and no baseline is scored on them, so nothing is tuned on test. The test split is run once, in Phase 15.
+## P2-D8. Test incidents are fixed now, captured just before the test run (2026-12-01)
+- **Problem:** capturing all 300 incidents in one unattended run takes about 2 hours. Twice, the machine stopped it for low memory, after 17 and then 166 incidents. Nothing reads the 90 test incidents until the single test run in Phase 15.
+- **Choice:** Phase 10 captures train (150) and dev (60). The test incidents' specs are already fixed by the seed: `incidents check` regenerates their candidate stream every time. They are captured live as task 15.0, right before the test run, with `make incidents-test`. Capturing only injects faults and saves bundles; no config is scored then, so nothing is tuned on test.
+- **Rejected:** fewer test incidents. The scope contract would allow it, since numbers are ceilings, but 15 per class is already the minimum for the final comparisons to mean anything.

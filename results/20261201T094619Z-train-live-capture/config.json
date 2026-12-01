@@ -1,0 +1,8 @@
+{
+ "split": "train",
+ "configs": [],
+ "replay": false,
+ "git_commit": "7466dfc",
+ "warehouse_graph": "v0.3.0",
+ "seed": 20261201
+}
