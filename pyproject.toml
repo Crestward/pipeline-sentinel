@@ -6,11 +6,16 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
+    "dbt-core>=1.10",
+    "dbt-postgres>=1.9",
     "warehouse-graph",
 ]
 
+[project.scripts]
+pipeline-sentinel = "pipeline_sentinel.cli:main"
+
 [tool.uv.sources]
-warehouse-graph = { git = "https://github.com/Crestward/warehouse-graph", tag = "v0.1.1" }
+warehouse-graph = { git = "https://github.com/Crestward/warehouse-graph", tag = "v0.3.0" }
 
 [dependency-groups]
 dev = [
@@ -40,3 +45,7 @@ files = ["src", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "lab: needs local Postgres and the fault lab (make reset-warehouse); injects and reverts faults",
+    "checkout: needs a warehouse-graph checkout with the graph built (WAREHOUSE_GRAPH_DIR)",
+]

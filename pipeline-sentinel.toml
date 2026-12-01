@@ -1,0 +1,20 @@
+# Where the shared pieces live (a warehouse-graph checkout; override with WAREHOUSE_GRAPH_DIR),
+# and the fault lab's settings.
+
+[warehouse_graph]
+dir = "../warehouse-graph"
+graph = "build/graph.wgz"
+policies = "policies.yml"
+dbt_project = "demo/kiwi_retail"
+ledger = "costs.csv"
+
+[lab]
+# A separate database: faults never touch warehouse-qa's eval warehouse.
+database = "sentinel_lab"
+# A git-tracked copy of the dbt project. Code faults are commits here, never in warehouse-graph.
+workspace = ".lab/kiwi_retail"
+bundles = "bundles"
+results = "results"
+incidents = "incidents"
+# Every incident (targets, parameters, noise, split) is derived from this seed.
+seed = 20261201
