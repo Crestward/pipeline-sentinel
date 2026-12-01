@@ -24,3 +24,8 @@ logs/
 Thumbs.db
 .idea/
 .vscode/
+
+# Fault lab (Phase 10): local state, large
+.lab/
+bundles/
+results/*/bundles/

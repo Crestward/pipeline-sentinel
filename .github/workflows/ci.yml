@@ -19,4 +19,48 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy
+      - run: uv run pytest -q -m "not lab and not checkout"
+
+  # The fault lab from scratch (task 10.8): the committed incident sets reproduce from the seed,
+  # and one incident of every fault class injects, fails as recorded, and reverts to a provably
+  # clean warehouse. No LLM calls.
+  lab:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: warehouse
+          POSTGRES_PASSWORD: local-dev-only
+          POSTGRES_DB: warehouse
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U warehouse -d warehouse"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      WAREHOUSE_GRAPH_DIR: ${{ github.workspace }}/warehouse-graph
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned warehouse-graph version
+        id: pin
+        run: |
+          python3 -c "import tomllib; s = tomllib.load(open('pyproject.toml', 'rb'))['tool']['uv']['sources']['warehouse-graph']; print('rev=' + (s.get('rev') or s['tag']))" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: Crestward/warehouse-graph
+          ref: ${{ steps.pin.outputs.rev }}
+          path: warehouse-graph
+      - uses: astral-sh/setup-uv@v6
+      - run: uv python install 3.12
+      - name: Graph (demo warehouse, dbt build, graph file)
+        working-directory: warehouse-graph
+        run: |
+          uv sync --locked
+          uv run warehouse-graph demo-data
+          uv run warehouse-graph demo-build
+          uv run warehouse-graph build --embedding-model hash
+      - run: uv sync --locked
+      - run: uv run pipeline-sentinel incidents check
+      - run: uv run pipeline-sentinel lab reset
       - run: uv run pytest -q
+      - run: uv run pipeline-sentinel lab verify

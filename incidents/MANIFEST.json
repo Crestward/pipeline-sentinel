@@ -1,0 +1,24 @@
+{
+  "seed": 20261201,
+  "generator_version": 1,
+  "warehouse_graph": "v0.3.0",
+  "per_class": {
+    "train": 25,
+    "dev": 10,
+    "test": 15
+  },
+  "files": {
+    "dev.jsonl": {
+      "sha256": "9b1b7fb99cff717e058d5d38792996bb761a173c12172908aea35620fe384d4f",
+      "lines": 60
+    },
+    "rejected.jsonl": {
+      "sha256": "42fbf33819c060e7de2ad6f14ad65c8e541fb9cd30d229a420873385fa8f9291",
+      "lines": 3
+    },
+    "train.jsonl": {
+      "sha256": "c0f0ad29a7242176873615943f2dcc1a349e6b145e6206bfefb8762ecbb1e578",
+      "lines": 150
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "split": "train",
+ "configs": [],
+ "replay": false,
+ "git_commit": "af71691-dirty",
+ "warehouse_graph": "v0.3.0",
+ "seed": 20261201
+}

@@ -1,0 +1,49 @@
+{
+ "n": 60,
+ "class_accuracy": 0.1667,
+ "macro_f1": 0.1667,
+ "root_node_accuracy": 0.6667,
+ "root_node_top3": 0.6667,
+ "root_column_accuracy": 0.0,
+ "blast_precision": null,
+ "blast_recall": null,
+ "action_accuracy": 0.6667,
+ "unsafe_action_proposals": 0,
+ "resolved_without_llm": 0.0,
+ "usd_total": 0.0,
+ "usd_per_incident": 0.0,
+ "seconds_p50": 0.0,
+ "seconds_p95": 0.016,
+ "by_class": {
+  "schema_drift": {
+   "n": 10,
+   "class_correct": 0,
+   "root_exact": 0
+  },
+  "stale_source": {
+   "n": 10,
+   "class_correct": 10,
+   "root_exact": 10
+  },
+  "duplicate_keys": {
+   "n": 10,
+   "class_correct": 0,
+   "root_exact": 10
+  },
+  "bad_code_change": {
+   "n": 10,
+   "class_correct": 0,
+   "root_exact": 10
+  },
+  "upstream_failure_cascade": {
+   "n": 10,
+   "class_correct": 0,
+   "root_exact": 10
+  },
+  "infra_transient": {
+   "n": 10,
+   "class_correct": 0,
+   "root_exact": 0
+  }
+ }
+}

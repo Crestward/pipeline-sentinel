@@ -1,0 +1,17 @@
+{"id": "train-001", "candidate": "train-cand-0001", "class": "infra_transient", "failed": true, "dirty": [], "seconds": 22.2}
+{"id": "train-002", "candidate": "train-cand-0002", "class": "bad_code_change", "failed": true, "dirty": [], "seconds": 19.9}
+{"id": "train-003", "candidate": "train-cand-0003", "class": "duplicate_keys", "failed": true, "dirty": [], "seconds": 16.2}
+{"id": "train-004", "candidate": "train-cand-0004", "class": "stale_source", "failed": true, "dirty": [], "seconds": 17.6}
+{"id": "train-005", "candidate": "train-cand-0005", "class": "upstream_failure_cascade", "failed": true, "dirty": [], "seconds": 17.1}
+{"id": "train-006", "candidate": "train-cand-0006", "class": "schema_drift", "failed": true, "dirty": [], "seconds": 16.0}
+{"id": "train-007", "candidate": "train-cand-0007", "class": "bad_code_change", "failed": true, "dirty": [], "seconds": 17.8}
+{"id": "train-008", "candidate": "train-cand-0008", "class": "duplicate_keys", "failed": true, "dirty": [], "seconds": 16.7}
+{"id": "train-009", "candidate": "train-cand-0009", "class": "infra_transient", "failed": true, "dirty": [], "seconds": 16.1}
+{"id": "train-010", "candidate": "train-cand-0010", "class": "schema_drift", "failed": true, "dirty": [], "seconds": 17.7}
+{"id": "train-011", "candidate": "train-cand-0011", "class": "stale_source", "failed": true, "dirty": [], "seconds": 18.4}
+{"id": "train-012", "candidate": "train-cand-0012", "class": "upstream_failure_cascade", "failed": true, "dirty": [], "seconds": 16.6}
+{"id": "train-013", "candidate": "train-cand-0013", "class": "duplicate_keys", "failed": true, "dirty": [], "seconds": 16.9}
+{"id": "train-014", "candidate": "train-cand-0014", "class": "bad_code_change", "failed": true, "dirty": [], "seconds": 17.8}
+{"id": "train-015", "candidate": "train-cand-0015", "class": "infra_transient", "failed": true, "dirty": [], "seconds": 17.1}
+{"id": "train-016", "candidate": "train-cand-0016", "class": "upstream_failure_cascade", "failed": true, "dirty": [], "seconds": 16.0}
+{"id": "train-017", "candidate": "train-cand-0017", "class": "schema_drift", "failed": true, "dirty": [], "seconds": 16.6}
